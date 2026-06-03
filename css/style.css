@@ -1,0 +1,540 @@
+/* Art & Craft Hub Main Styles */
+:root {
+  --primary: #FF90BB;      /* For headers, buttons, highlights */
+  --secondary: #F564A9;    /* Brighter for cards, secondary buttons, navigation */
+  --accent: #FAA4BD;       /* For call-to-action buttons, important highlights */
+  --bg: #fff;              /* Main background changed to white */
+  --text: #22223B;         /* Main text */
+  --card-bg: #FFDCDC;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+html, body {
+  background: #fff !important;
+}
+
+/* Keep hero section background as is */
+.hero-section {
+  background: url('../assets/img/bg1.jpg') center center/cover repeat;
+}
+
+header {
+  background: #fff; /* Changed to white */
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: #fff; /* Changed to white */
+  color: var(--bg);
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--secondary);
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  color: #F564A9; /* Pink shade for nav links */
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.2s, background 0.3s cubic-bezier(.4,0,.2,1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.nav-links a::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scaleX(0);
+  width: 100%;
+  height: 100%;
+  background: #FF90BB; /* Lighter pink for hover background */
+  opacity: 0.18;
+  border-radius: 6px;
+  z-index: -1;
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+}
+.nav-links a:hover::before, .nav-links a:focus::before {
+  transform: translate(-50%, -50%) scaleX(1);
+}
+.nav-links a:hover, .nav-links a:focus {
+  color: #F564A9; /* Keep pink on hover */
+}
+/* Remove underline animation */
+.nav-links a::after { display: none !important; }
+.banner {
+  text-align: center;
+  padding: 2rem 1rem 1rem 1rem;
+}
+.banner h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2.5rem;
+}
+.banner p {
+  font-size: 1.2rem;
+}
+main {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Home page main section white background */
+body.home main {
+  background: #fff;
+}
+.categories-grid, .gallery, .crafts-grid, .products-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin: 1.5rem 0;
+}
+.category-card, .product-card, .craft-card {
+  width: 320px;
+  max-width: 98vw;
+  margin: 0;
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s cubic-bezier(.4,0,.2,1);
+  color: var(--text);
+}
+.category-card:hover, .product-card:hover, .craft-card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 8px 32px rgba(79,138,139,0.18), 0 2px 12px #0002;
+}
+.category-card img {
+  width: 260px;
+  height: 160px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  margin-bottom: 1.2rem;
+  background: var(--bg) !important;
+  box-shadow: 0 2px 8px #0002;
+  padding: 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.category-card:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px rgba(79,138,139,0.18), 0 2px 12px #0002;
+}
+.category-card h3 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+.view-more {
+  color: #fff;
+  background: var(--accent);
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: 0.5rem;
+  transition: transform 0.2s cubic-bezier(.4,0,.2,1), background 0.2s, color 0.2s;
+}
+.view-more:hover {
+  background: var(--secondary);
+  color: var(--primary);
+  transform: scale(1.07);
+}
+button, .btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(.4,0,.2,1), background 0.2s, color 0.2s;
+}
+button:hover, .btn:hover {
+  background: var(--secondary);
+  color: var(--primary);
+  transform: scale(1.07);
+}
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  margin: 0.5rem 0 1rem 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--bg);
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+footer {
+  background: var(--primary);
+  color: var(--bg);
+  text-align: center;
+  padding: 2rem 0 1rem 0;
+  margin-top: 2rem;
+}
+.footer-links a {
+  color: var(--secondary);
+}
+.footer-links a:hover {
+  color: var(--accent);
+}
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.3);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: var(--bg);
+  padding: 2rem;
+  border-radius: 16px;
+  min-width: 320px;
+  max-width: 90vw;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+/* Feedback styles */
+.feedback-list, .comments-list {
+  list-style: none;
+  padding: 0;
+}
+.feedback-list li, .comments-list li {
+  background: var(--bg);
+  margin-bottom: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.feedback-list .like-btn, .comments-list .like-btn {
+  background: none;
+  color: var(--secondary);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 1rem;
+  transition: color 0.2s;
+}
+.feedback-list .like-btn.liked, .comments-list .like-btn.liked {
+  color: var(--accent);
+}
+.feedback-list .delete-btn, .comments-list .delete-btn {
+  background: none;
+  color: var(--primary);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  transition: color 0.2s;
+}
+.feedback-list .delete-btn:hover, .comments-list .delete-btn:hover {
+  color: var(--secondary);
+}
+/* Responsive */
+@media (max-width: 800px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  main {
+    padding: 1rem 0.5rem;
+  }
+}
+@media (max-width: 900px) {
+  .category-card, .product-card, .craft-card {
+    width: 98vw;
+    max-width: 98vw;
+  }
+  .hero-section {
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 1rem 1rem;
+  }
+  .hero-img img {
+    max-width: 220px;
+  }
+  .hero-content {
+    max-width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 1rem;
+    min-width: 90vw;
+  }
+}
+@media (orientation: landscape) {
+  body {
+    background: var(--landscape-bg, #FFF2EB); /* Replace #FFF2EB with your desired color or set --landscape-bg in :root */
+  }
+  .hero-section {
+    background: #FAD1E6;
+  }
+}
+
+/* Add after existing styles or at the end */
+#idea-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 400px;
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.idea-detail-section {
+  max-width: 700px;
+  margin: 2rem auto;
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 2rem 2rem 2.5rem 2rem;
+}
+
+.craft-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background: #fff;
+  display: block;
+  margin: 0 auto;
+}
+
+.product-card img {
+  width: 90%;
+  height: 170px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  background: #fff;
+  box-shadow: 0 2px 8px #0002;
+  padding: 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Animations & Effects --- */
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.9s cubic-bezier(.4,0,.2,1) forwards;
+}
+
+/* Card hover lift & shadow */
+.category-card, .product-card, .craft-card {
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s cubic-bezier(.4,0,.2,1);
+}
+.category-card:hover, .product-card:hover, .craft-card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 8px 32px rgba(79,138,139,0.18), 0 2px 12px #0002;
+}
+
+/* Button scale on hover */
+button, .btn, .view-more, .hero-buttons a {
+  transition: transform 0.2s cubic-bezier(.4,0,.2,1), background 0.2s, color 0.2s;
+}
+button:hover, .btn:hover, .view-more:hover, .hero-buttons a:hover {
+  transform: scale(1.07);
+}
+
+/* Image zoom on hover */
+.category-card img, .product-card img, .craft-card img {
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.2s;
+}
+.category-card:hover img, .product-card:hover img, .craft-card:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px rgba(79,138,139,0.18), 0 2px 12px #0002;
+}
+
+/* Animated background gradient for hero section */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem 2rem 2rem 2rem;
+  background: url('../assets/img/bg1.jpg') center center/cover repeat;
+  /* Remove or comment out the animated gradient background */
+  /* background: linear-gradient(120deg, var(--primary), var(--secondary), var(--accent), var(--bg)); */
+  /* background-size: 300% 300%; */
+  /* animation: gradientBG 8s ease infinite; */
+}
+.hero-img {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero-img img {
+  max-width: 340px;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px #0008;
+  background: #fff;
+}
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #18171C;
+  margin-bottom: 1.5rem;
+}
+.hero-content h1 .highlight {
+  color: #18171C;
+  font-weight: 900;
+}
+.hero-content p {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #18171C;
+  margin-bottom: 2.5rem;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Hero text animation */
+@keyframes slideFadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-content h1, .hero-content p, .hero-buttons {
+  opacity: 0;
+  animation: slideFadeUp 1s cubic-bezier(.4,0,.2,1) forwards;
+}
+.hero-content h1 { animation-delay: 0.2s; }
+.hero-content p { animation-delay: 0.5s; }
+.hero-buttons { animation-delay: 0.8s; }
+
+/* Staggered fade-in for cards */
+.categories-grid .category-card,
+.products-grid .product-card,
+.crafts-grid .craft-card {
+  opacity: 0;
+  animation: fadeIn 0.9s cubic-bezier(.4,0,.2,1) forwards;
+}
+.categories-grid .category-card:nth-child(1) { animation-delay: 0.2s; }
+.categories-grid .category-card:nth-child(2) { animation-delay: 0.4s; }
+.categories-grid .category-card:nth-child(3) { animation-delay: 0.6s; }
+.categories-grid .category-card:nth-child(4) { animation-delay: 0.8s; }
+.products-grid .product-card:nth-child(1) { animation-delay: 0.2s; }
+.products-grid .product-card:nth-child(2) { animation-delay: 0.4s; }
+.products-grid .product-card:nth-child(3) { animation-delay: 0.6s; }
+.products-grid .product-card:nth-child(4) { animation-delay: 0.8s; }
+.crafts-grid .craft-card:nth-child(1) { animation-delay: 0.2s; }
+.crafts-grid .craft-card:nth-child(2) { animation-delay: 0.4s; }
+.crafts-grid .craft-card:nth-child(3) { animation-delay: 0.6s; }
+.crafts-grid .craft-card:nth-child(4) { animation-delay: 0.8s; }
+
+h1, h2, h3, h4, h5, h6, .logo, .navbar, .hero-content h1, .category-card h3, .product-card h4, .craft-card h4 {
+  font-family: 'Times New Roman', Times, serif;
+  letter-spacing: 0.5px;
+}
+
+a, a:visited, a:active {
+  text-decoration: none !important;
+}
+.category-card p, .product-card p, .craft-card p {
+  color: var(--text);
+}
+
+/* Card Pop-In (Scale + Fade) Animation */
+@keyframes cardPopIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.idea-detail-section {
+  animation: cardPopIn 0.7s cubic-bezier(.4,0,.2,1);
+}
+
+/* Image Reveal Animation */
+@keyframes imgReveal {
+  0% { clip-path: inset(0 0 100% 0); opacity: 0; }
+  80% { opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+#idea-img {
+  animation: imgReveal 1s cubic-bezier(.4,0,.2,1);
+}
+
+.craft-card h4 {
+  color: var(--primary) !important;
+  font-weight: 900 !important;
+  font-size: 1.5rem !important;
+  letter-spacing: 0.5px;
+}
+
+.craft-card p {
+  color: var(--text) !important;
+  font-weight: bold !important;
+  font-size: 1.15rem !important;
+}
+
+#idea-steps li {
+  font-size: 1.18rem;
+  color: #18171C;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+}
+
+.hero-img img {
+  max-width: 280px;
+  max-height: 220px;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px #0008;
+  display: block;
+  margin: 0 auto;
+} 

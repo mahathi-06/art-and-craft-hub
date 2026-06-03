@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your Creation | Art & Craft Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Art & Craft Hub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="submit.html">Submit</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="login.html" id="login-link">Login</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="submit-section">
+            <h2>Submit Your Creation</h2>
+            <form id="submit-form">
+                <label for="creation-name">Name of Creation:</label>
+                <input type="text" id="creation-name" required>
+                <label for="creation-category">Category:</label>
+                <select id="creation-category" required>
+                    <option value="">Select Category</option>
+                    <option value="origami">Origami</option>
+                    <option value="quilling">Paper Quilling</option>
+                    <option value="clay">Clay Models</option>
+                    <option value="diy">DIY Décor</option>
+                </select>
+                <label for="creation-image">Upload Image:</label>
+                <input type="file" id="creation-image" accept="image/*">
+                <div id="image-preview"></div>
+                <label for="creation-desc">Description:</label>
+                <textarea id="creation-desc" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Art & Craft Hub. All rights reserved.</p>
+    </footer>
+    <script src="js/submit.js"></script>
+    <script src="js/app.js"></script>
+    <!--
+    <script>
+        let feedbacks = JSON.parse(localStorage.getItem('ach_feedbacks') || '[]');
+        feedbacks = feedbacks.filter(fb => fb.text !== 'good one');
+        localStorage.setItem('ach_feedbacks', JSON.stringify(feedbacks));
+        location.reload();
+    </script>
+    -->
+</body>
+</html> 

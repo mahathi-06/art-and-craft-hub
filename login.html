@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Art & Craft Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Art & Craft Hub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="submit.html">Submit</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="login.html" id="login-link">Login</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="login-section">
+            <div id="auth-container">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <label for="login-username">Username:</label>
+                    <input type="text" id="login-username" required>
+                    <label for="login-password">Password:</label>
+                    <input type="password" id="login-password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <div class="divider">or</div>
+                <h2>Register</h2>
+                <form id="register-form">
+                    <label for="register-username">Username:</label>
+                    <input type="text" id="register-username" required>
+                    <label for="register-password">Password:</label>
+                    <input type="password" id="register-password" required>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+            <div id="login-greeting" style="display:none;"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Art & Craft Hub. All rights reserved.</p>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+</html> 

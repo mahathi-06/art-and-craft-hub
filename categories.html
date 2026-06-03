@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | Art & Craft Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Art & Craft Hub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="submit.html">Submit</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="login.html" id="login-link">Login</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Craft Categories</h1>
+        <div class="categories-list">
+            <section id="origami" class="category-section">
+                <h2>Origami</h2>
+                <div class="gallery" id="origami-gallery"></div>
+                <form class="comment-form" data-category="origami">
+                    <input type="text" placeholder="Leave a comment..." required>
+                    <button type="submit">Submit</button>
+                </form>
+                <ul class="comments-list" id="origami-comments"></ul>
+            </section>
+            <section id="quilling" class="category-section">
+                <h2>Paper Quilling</h2>
+                <div class="gallery" id="quilling-gallery"></div>
+                <form class="comment-form" data-category="quilling">
+                    <input type="text" placeholder="Leave a comment..." required>
+                    <button type="submit">Submit</button>
+                </form>
+                <ul class="comments-list" id="quilling-comments"></ul>
+            </section>
+            <section id="clay" class="category-section">
+                <h2>Clay Models</h2>
+                <div class="gallery" id="clay-gallery"></div>
+                <form class="comment-form" data-category="clay">
+                    <input type="text" placeholder="Leave a comment..." required>
+                    <button type="submit">Submit</button>
+                </form>
+                <ul class="comments-list" id="clay-comments"></ul>
+            </section>
+            <section id="diy" class="category-section">
+                <h2>DIY Décor</h2>
+                <div class="gallery" id="diy-gallery"></div>
+                <form class="comment-form" data-category="diy">
+                    <input type="text" placeholder="Leave a comment..." required>
+                    <button type="submit">Submit</button>
+                </form>
+                <ul class="comments-list" id="diy-comments"></ul>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2024 Art & Craft Hub. All rights reserved.</p>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+</html> 

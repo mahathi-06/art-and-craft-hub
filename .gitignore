@@ -1,7 +1,6 @@
 # Art & Craft Hub - .gitignore
 
 # Database credentials
-config/db.php
 
 # User uploaded images
 assets/img/uploads/*

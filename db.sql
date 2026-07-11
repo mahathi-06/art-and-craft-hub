@@ -1,3 +1,4 @@
+USE b6pfizuv572f3mhk2dqr;
 -- Art & Craft Hub Database Schema
 -- Import this file via phpMyAdmin or MySQL CLI
 

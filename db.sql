@@ -1,8 +1,6 @@
 -- Art & Craft Hub Database Schema
 -- Import this file via phpMyAdmin or MySQL CLI
 
-CREATE DATABASE IF NOT EXISTS art_craft_hub;
-USE art_craft_hub;
 
 -- Users table
 CREATE TABLE IF NOT EXISTS users (

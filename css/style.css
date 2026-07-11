@@ -538,3 +538,51 @@ a, a:visited, a:active {
   display: block;
   margin: 0 auto;
 } 
+/* ==========================================================================
+   MOBILE RESPONSIVENESS
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    text-align: center;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+  .hero-content {
+    max-width: 100%;
+  }
+  .hero-img img {
+    max-width: 80%;
+  }
+  
+  /* Grids */
+  .categories-grid, .shop-grid, .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Footer */
+  .footer-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  /* Forms & Main containers */
+  .login-section, .form-container, .checkout-section, .feedback-section {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+}

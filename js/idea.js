@@ -1,80 +1,5 @@
 // Art & Craft Hub - idea.js
 
-const craftIdeas = {
-    origami: [
-        {
-            id: 'o1',
-            name: 'Paper Crane',
-            img: 'assets/img/crane.jpg.webp',
-            desc: '',
-            steps: [
-                'Start with a square paper, colored side up.',
-                'Fold diagonally both ways, then horizontally and vertically; unfold each time.',
-                'Collapse the paper into a square base.',
-                'Fold lower edges to center, unfold.',
-                'Lift and squash fold.',
-                'Repeat on other side.',
-                'Fold bottom points to form neck and tail.',
-                'Reverse fold neck and head.',
-                'Fold wings down.',
-                'Pull wings gently to inflate.'
-            ],
-            video: 'https://www.youtube.com/embed/GC_Szxdqh2Y'
-        }
-        // remaining origami items unchanged
-    ],
-
-    quilling: [
-        {
-            id: 'q2',
-            name: 'Quilled Butterfly',
-            img: 'assets/img/quilled_butterfly3.jpg',
-            desc: '',
-            steps: [
-                'Roll strips into coils.',
-                'Shape wings.',
-                'Attach body.',
-                'Add antennae.',
-                'Let dry.'
-            ],
-            video: 'https://www.youtube.com/embed/rXgusBO0gz0'
-        }
-        // remaining quilling items unchanged
-    ],
-
-    clay: [
-        {
-            id: 'c1',
-            name: 'Clay Elephant',
-            img: 'assets/img/clay_elephant.jpg',
-            desc: '',
-            steps: [
-                'Roll clay for body.',
-                'Shape head.',
-                'Add legs and trunk.',
-                'Attach ears.',
-                'Let dry.'
-            ],
-            video: 'https://www.youtube.com/embed/Lmn2Lnu1ndY'
-        }
-    ],
-
-    diy: [
-        {
-            id: 'd1',
-            name: 'Wall Hanging',
-            img: 'assets/img/wall_hanging.jpg',
-            desc: '',
-            steps: [
-                'Cut yarn.',
-                'Tie to stick.',
-                'Decorate.',
-                'Hang on wall.'
-            ],
-            video: 'https://www.youtube.com/embed/rh9uAwSYPDM'
-        }
-    ]
-};
 
 // ---------- HELPERS ----------
 function getAllIdeas() {
@@ -97,6 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!idea) {
         document.getElementById('idea-title').textContent = 'Idea not found';
+        const sections = document.querySelectorAll('.idea-detail-section');
+        if (sections.length > 1) sections[1].style.display = 'none';
         return;
     }
 
@@ -114,11 +41,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ✅ FIXED YOUTUBE EMBED HANDLING
     const videoFrame = document.getElementById('idea-video');
+    
+    // We get the container so we can append a fallback link below the video
+    const videoContainer = videoFrame.parentElement;
+    // Remove any existing fallback link if the page doesn't hard-refresh
+    const existingFallback = document.getElementById('yt-fallback-link');
+    if (existingFallback) existingFallback.remove();
 
     if (idea.video && idea.video.includes('youtube.com/embed')) {
         videoFrame.src = '';
         setTimeout(() => {
             videoFrame.src = idea.video;
         }, 100);
+
+        // Extract the video ID from the embed URL
+        // Example: https://www.youtube.com/embed/GC_Szxdqh2Y
+        const videoId = idea.video.split('/embed/')[1].split('?')[0];
+        const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+
+        // Create the fallback link
+        const fallbackP = document.createElement('p');
+        fallbackP.id = 'yt-fallback-link';
+        fallbackP.style.marginTop = '1rem';
+        fallbackP.style.textAlign = 'center';
+        fallbackP.style.fontSize = '0.9rem';
+        fallbackP.style.color = '#555';
+        fallbackP.innerHTML = `<em>Video unavailable? <a href="${watchUrl}" target="_blank" style="color:var(--primary);font-weight:bold;text-decoration:underline;">Click here to watch it directly on YouTube</a>.</em>`;
+        
+        videoContainer.after(fallbackP);
+    } else {
+        videoContainer.style.display = 'none'; // Hide if no video
     }
 });
+

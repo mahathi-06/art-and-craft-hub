@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
         cartModal.style.display = 'none';
     });
     if (checkoutBtn) checkoutBtn.addEventListener('click', function() {
-        window.location.href = 'checkout.html';
+        window.location.href = 'checkout.php';
     });
     // Hide modal on outside click
     window.addEventListener('click', function(e) {

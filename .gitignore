@@ -1,0 +1,20 @@
+# Art & Craft Hub - .gitignore
+
+# Database credentials
+config/db.php
+
+# User uploaded images
+assets/img/uploads/*
+!assets/img/uploads/.gitkeep
+!assets/img/uploads/.htaccess
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
